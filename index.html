@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MahaBus Gram</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f2f5f7;
+        }
+
+        header {
+            background: #d32f2f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .search-box {
+            background: white;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        input {
+            width: 70%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #388e3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        button:hover {
+            background: #2e7d32;
+        }
+
+        #result {
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .bus-card {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+
+        .bus-card h3 {
+            color: #d32f2f;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            width: 220px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    .qr-section {
+    background: white;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.qr-section img {
+    display: block;
+    margin: 20px auto;
+    width: 200px;
+    height: 200px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚍 MahaBus Gram</h1>
+    <p>ग्रामीण महाराष्ट्रासाठी स्मार्ट बस माहिती प्रणाली</p>
+</header>
+
+
+<!-- BUS SEARCH -->
+
+<section class="search-box">
+
+    <h2>🔎 बस शोधा</h2>
+
+    <input 
+        type="text" 
+        id="route"
+        placeholder="उदा. Shegaon to Akola"
+    >
+
+    <button onclick="searchBus()">शोधा</button>
+
+</section>
+
+
+<!-- BUS RESULT -->
+
+<div id="result"></div>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="feature-card">
+        <h3>🚌 बस वेळापत्रक</h3>
+        <p>तुमच्या गावातून जाणाऱ्या बसची वेळ पहा.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>📢 Bus Demand</h3>
+        <p>तुमच्या गावासाठी नवीन बसची मागणी करा.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>📝 तक्रार</h3>
+        <p>बस संबंधित समस्या नोंदवा.</p>
+    </div>
+
+</section>
+
+<section class="qr-section">
+
+    <h2>📱 Bus Stop QR</h2>
+
+    <p>QR Scan करून या Bus Stop ची माहिती मिळवा.</p>
+
+    <h3>Shegaon Bus Stop</h3>
+
+    <img 
+    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http://127.0.0.1:5500/stop.html"
+    alt="Shegaon Bus Stop QR Code"
+>
+    
+
+    <p><b>Scan करा → Bus Timing पहा</b></p>
+
+</section>
+<footer>
+    <p>© 2026 MahaBus Gram</p>
+    <p>ग्रामीण महाराष्ट्रासाठी 🚍</p>
+</footer>
+
+
+<script>
+
+function searchBus() {
+
+    let route = document.getElementById("route").value;
+
+    let result = document.getElementById("result");
+
+    if (route.trim() === "") {
+
+        result.innerHTML = `
+            <div class="bus-card">
+                <h3>⚠️ कृपया Route टाका</h3>
+                <p>उदा. Shegaon to Akola</p>
+            </div>
+        `;
+
+        return;
+    }
+
+
+    result.innerHTML = `
+
+        <div class="bus-card">
+
+            <h3>🚌 Bus Available</h3>
+
+            <p><b>Route:</b> ${route}</p>
+
+            <p><b>Bus No:</b> MH-40-101</p>
+
+            <p><b>Departure:</b> 07:30 AM</p>
+
+            <p><b>Arrival:</b> 09:00 AM</p>
+
+            <p><b>Fare:</b> ₹50</p>
+
+            <p>🟢 Status: Available</p>
+
+        </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
